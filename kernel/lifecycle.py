@@ -1,14 +1,18 @@
 from datetime import datetime
-from .memory_object import Memory
-from .scorer import MemoryScorer
+from kernel.scorer import MemoryScorer
+from kernel.memory_object import Memory
 
 
 class MemoryLifecycle:
+    FORGET_THRESHOLD = 0.2
+
     @staticmethod
     def touch(memory: Memory):
-        memory.last_accessed = datetime.utcnow()
-        memory.score = MemoryScorer.decay(memory, memory.last_accessed)
+        now = datetime.utcnow()
+        MemoryScorer.decay(memory, now)
+        memory.touch()
+        MemoryScorer.reinforce(memory)
 
     @staticmethod
     def should_forget(memory: Memory) -> bool:
-        return memory.score <= 0.1
+        return memory.importance <= MemoryLifecycle.FORGET_THRESHOLD
