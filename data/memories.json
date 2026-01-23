@@ -1,0 +1,54 @@
+[
+  {
+    "id": "c542701b-fb50-428d-8b39-be9452ab2ebd",
+    "user_id": "user_1",
+    "agent_id": "agent_ui",
+    "shared": true,
+    "content": "User prefers dark mode",
+    "tags": [
+      "preference",
+      "ui"
+    ],
+    "source": "agent",
+    "importance": 1.0,
+    "confidence": 1.0,
+    "created_at": "2026-01-23T08:00:46.187754",
+    "last_accessed": "2026-01-23T08:08:19.598567",
+    "access_count": 6,
+    "metadata": {}
+  },
+  {
+    "id": "8623d8f4-7b0f-445e-9bad-70675950fc95",
+    "user_id": "user_1",
+    "agent_id": "agent_profile",
+    "shared": false,
+    "content": "User prefers English language",
+    "tags": [
+      "preference"
+    ],
+    "source": "agent",
+    "importance": 0.9992683444638887,
+    "confidence": 1.0,
+    "created_at": "2026-01-23T08:03:56.202537",
+    "last_accessed": "2026-01-23T08:08:19.598579",
+    "access_count": 5,
+    "metadata": {}
+  },
+  {
+    "id": "af16c216-66fe-4d45-98b3-fd30d439f08d",
+    "user_id": "user_1",
+    "agent_id": "agent_profile",
+    "shared": true,
+    "content": "User lives in India",
+    "tags": [
+      "profile"
+    ],
+    "source": "agent",
+    "importance": 0.5999205216166666,
+    "confidence": 1.0,
+    "created_at": "2026-01-23T08:07:50.986361",
+    "last_accessed": "2026-01-23T08:08:19.598588",
+    "access_count": 1,
+    "metadata": {}
+  }
+]

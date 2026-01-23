@@ -1,21 +1,16 @@
 from datetime import datetime
-from .memory_object import Memory
+from kernel.memory_object import Memory
 
 
 class MemoryScorer:
-    @staticmethod
-    def initial_score(memory: Memory) -> float:
-        base = 1.0
-
-        if memory.type == "fact":
-            base += 2.0
-        if memory.type == "episodic":
-            base += 1.0
-
-        return base
+    DECAY_RATE = 0.01
+    REINFORCE_BOOST = 0.1
 
     @staticmethod
-    def decay(memory: Memory, now: datetime) -> float:
-        age_seconds = (now - memory.last_accessed).total_seconds()
-        decay_rate = 0.0001
-        return max(0.0, memory.score - age_seconds * decay_rate)
+    def decay(memory: Memory, now: datetime):
+        hours = (now - memory.last_accessed).total_seconds() / 3600
+        memory.importance = max(0.0, memory.importance - hours * MemoryScorer.DECAY_RATE)
+
+    @staticmethod
+    def reinforce(memory: Memory):
+        memory.importance = min(1.0, memory.importance + MemoryScorer.REINFORCE_BOOST)
